@@ -1,0 +1,12 @@
+Mira copies Vek
+Tao agrees with Zin
+Lio copies Pim
+Vek inverts Ral
+Zin inverts Kes
+Pim copies Dor
+Ral inverts Ash
+Kes inverts Bay
+Dor agrees with Elm
+Ash is true
+Bay is false
+Elm is unknown

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GR-1 · Reasoning lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182820;background:#f6f7f3;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1060px,94%);margin:0 auto 60px}header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #d3dad2}header b{font-size:18px;letter-spacing:-.7px}b strong{color:#20725b}
+a{color:#17634d;text-underline-offset:4px}button,a.primary{background:#15523f;color:white;text-decoration:none;padding:11px 16px;font-weight:600;cursor:pointer;border:none;border-radius:8px;font-size:14px}
+button:hover,a.primary:hover{background:#0d412f}h1{font:normal clamp(34px,5vw,51px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin:36px 0 10px}
+h2{font-size:19px;letter-spacing:-.6px;margin:0 0 10px}p{margin:4px 0 16px;color:#516258}small,.tag{font:12px/1.5 ui-monospace,monospace;letter-spacing:.03em;color:#516258}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin:22px 0}
+section{background:white;border:1px solid #dde4de;border-radius:14px;padding:22px;min-width:0}
+.btns{display:flex;gap:5px;margin:12px 0;flex-wrap:wrap}.btns button{font-size:13px;font-weight:500;border:1px solid #cfd9d0;border-radius:7px;background:white;color:#1f4637;padding:8px 10px}
+.btns button[aria-pressed=true]{background:#e2f2e7;border-color:#52816a}
+textarea,input{font:14px/1.55 ui-monospace,monospace;border-radius:6px;border:1px solid #ced8d1;background:#f7faf6;color:#152f23;max-width:100%;padding:8px}textarea{width:100%;resize:vertical;min-height:290px;padding:14px}input{width:90px;display:block;margin-top:3px}label{font-size:13px;color:#41584d}.row{align-items:flex-end;margin:10px 0 0}#error{color:#a03924}
+.answer{font:42px Georgia,serif;color:#15523f}.trace{padding:14px 0;border-top:1px solid #e6ebe7}
+.track{height:8px;border-radius:4px;overflow:hidden;display:flex;margin-top:8px}.track span{transition:width .2s}
+.t{background:#188160}.f{background:#bd632b}.u{background:#8888b5}.legend{display:flex;gap:16px;margin:14px 0 18px;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.top .tag{font-size:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #e0e6df;padding:10px 6px}th{font-weight:500;color:#40574d;font-size:13px}th:first-child,td:first-child{text-align:left}
+footer{padding-top:22px;display:flex;gap:16px;flex-wrap:wrap}details{margin-top:12px;font-size:13px;color:#40574d}summary{cursor:pointer}
+@media(max-width:750px){.grid{grid-template-columns:1fr}section{padding:15px}.row{gap:6px}table{font-size:13px}th,td{padding:9px 3px}header b{font-size:16px}a.primary{padding:9px 11px}input{width:78px}}
+</style>
+<main>
+<header><b>GR-1 <strong> / </strong> Reasoning lab</b><a href="/gr1.zip" class="primary" download>Download model ↓</a></header>
+<h1>Follow the changing rule</h1>
+<p>25 million parameters · 8 Transformer layers · 3 possible answers</p>
+<p>Change a connection and run the trained model. A copy keeps a value, an inversion reverses it, and an unknown value stays unknown.</p>
+<div class="grid">
+<section>
+<h2>Rule graph</h2>
+<div class="btns" id="choices"><button>Original</button><button>Relevant swap</button><button>Unrelated swap</button></div>
+<textarea id="rules" aria-label="Rule definitions" spellcheck="false"></textarea>
+<div class="row"><label>Query<input id="query" value="Mira"></label><label>Links<input type="number" id="depth" value="3" min="1" max="64"></label><button id="run">Run model →</button></div>
+<div id="error" role="alert"></div>
+<details><summary>Supported language</summary>Give each name one rule. Use “copies”, “agrees with”, “has the same value as”, “inverts”, “disagrees with”, or “has the opposite value to”. End a chain with “is true”, “is false”, “is unknown”, “is on”, “is off”, or “is unspecified”. Count the links from the query to its final name, excluding the terminal statement.</details>
+</section>
+<section>
+<div class="top"><h2>Model prediction</h2><span class="tag" id="score"></span></div>
+<div class="answer" id="answer" aria-live="polite"></div><p id="baseline"></p>
+<h2>State after each step</h2>
+<div class="legend"><span><i class="dot t"></i>True</span><span><i class="dot f"></i>False</span><span><i class="dot u"></i>Unknown</span></div>
+<div id="trace"></div>
+<small>Each line shows the rule receiving the most attention. The bars show the running state, starting from True. Only the final state answers the query.</small>
+</section>
+</div>
+<section id="eval" hidden><h2>Held-out evaluation</h2>
+<p>Strict flip accuracy counts a pair only if both predictions are correct. Names are held out during training. Training covered one to four links.</p>
+<table><thead><tr><th>Links</th><th>Paths</th><th>GR-1</th><th>Answer only</th></tr></thead><tbody id="metrics"></tbody></table>
+<details><summary>Scope and controls</summary>The two runs share initialization and data. GR-1 also learns intermediate states and consistency across paired edits. Each graph has disjoint paths and one definition per name. The model receives structured rules and a step count. The task measures composition within this grammar. Scores come from a single training seed.</details>
+</section>
+<footer><a href="/source.zip" download>Source and results</a><a href="/control.zip" download>Control checkpoint</a><small>GR-1 / v0.1 · research prototype</small></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const btns=[...document.querySelectorAll('#choices button')]
+let serial=0
+function invalidate(){
+  serial++
+  for(const id of ['score','baseline','trace','error']) el(id).textContent=''
+  el('answer').textContent='—'
+  btns.forEach(b=>b.setAttribute('aria-pressed','false'))
+}
+function preset(i){
+  invalidate()
+  const t=[['Ral','Kes','Dor'],['Kes','Ral','Dor'],['Ral','Dor','Kes']][i]
+  el('rules').value=`Mira copies Vek
+Tao agrees with Zin
+Lio copies Pim
+Vek inverts ${t[0]}
+Zin inverts ${t[1]}
+Pim copies ${t[2]}
+Ral inverts Ash
+Kes inverts Bay
+Dor agrees with Elm
+Ash is true
+Bay is false
+Elm is unknown`
+  el('depth').value=3
+  el('query').value='Mira'
+  btns[i].setAttribute('aria-pressed','true')
+  run()
+}
+const pct=x=>(100*x).toFixed(1)+'%'
+async function run(){
+ const id=++serial
+ try{
+  const resp=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:el('rules').value,query:el('query').value,depth:el('depth').value})})
+  const data=await resp.json()
+  if(id!==serial)return
+  if(!resp.ok)throw Error(data.error)
+  const r=data.geo
+  el('answer').textContent=r.answer
+  el('score').textContent=pct(r.probabilities[r.answer])+' softmax'
+  el('baseline').textContent=data.plain?'Answer-only control predicted '+data.plain.answer:''
+  el('trace').replaceChildren()
+  r.trace.forEach((s,j)=>{
+   const div=document.createElement('div')
+   div.className='trace'
+   const top=document.createElement('div');top.className='top'
+   const label=document.createElement('span');label.textContent=(j+1)+'. '+s.node+' '+s.rule+' '+(s.target||'')
+   const a=document.createElement('small');a.textContent=pct(s.attention)+' attention'
+   top.append(label,a)
+   const bar=document.createElement('div');bar.className='track'
+   bar.setAttribute('role','img')
+   bar.setAttribute('aria-label',s.state.map((v,k)=>['True','False','Unknown'][k]+' '+pct(v)).join(', '))
+   s.state.forEach((v,k)=>{const seg=document.createElement('span');seg.className=['t','f','u'][k];seg.style.width=(100*v)+'%';bar.append(seg)})
+   div.append(top,bar);el('trace').append(div)
+  })
+ }catch(e){if(serial===id){invalidate();el('error').textContent=e.message}}
+}
+for(const id of ['rules','query','depth'])el(id).addEventListener('input',invalidate)
+btns.forEach((b,i)=>b.onclick=()=>preset(i))
+el('run').onclick=run
+preset(0)
+fetch('/metrics').then(r=>r.json()).then(data=>{
+ document.querySelectorAll('a[download]').forEach(a=>a.hidden=!data.downloads.includes(a.getAttribute('href').slice(1,-4)))
+ if(!data.geo||!data.plain)return
+ data.geo.results.forEach((row,i)=>{
+  const tr=document.createElement('tr')
+  for(const x of [row.depth,row.width,pct(row.strict_flip/data.geo.triples_per_setting),pct(data.plain.results[i].strict_flip/data.plain.triples_per_setting)]){
+   const td=document.createElement('td');td.textContent=x;tr.append(td)
+  }
+  el('metrics').append(tr)
+ })
+ el('eval').hidden=false
+})
+</script>
+</html>

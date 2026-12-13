@@ -12,3 +12,7 @@ __pycache__/
 /new-*/
 
 !gr2/gr2.pt
+
+!gr3/policy.pt
+!gr3/policy-73.pt
+!gr3/policy-109.pt

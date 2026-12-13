@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GR-3 · Learned reasoning lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a34;background:#f6f5ee;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:auto}header,.row,footer,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{height:auto;min-height:84px;border-bottom:1px solid #cdd5cb;padding:15px 0}
+.brand{font-weight:680;letter-spacing:-.7px;font-size:21px;display:flex;gap:11px;align-items:center}
+.brand svg{height:33px;width:33px}a{color:inherit;text-underline-offset:4px}nav{font-size:14px;gap:22px}
+h1{font:normal clamp(40px,5vw,64px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:40px 0 12px}
+p{margin:0 0 20px;color:#496259}h2{font-size:18px;margin:0;font-weight:600;letter-spacing:-.4px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus,textarea:focus{outline:3px solid #76ae95;outline-offset:3px}
+#examples{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0 17px}
+#examples button{font-size:14px;border:1px solid #c1cec5;border-radius:26px;padding:8px 14px;background:transparent}
+#examples button[aria-pressed=true],#examples button:hover{background:#d6e8d9;border-color:#96b99e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+section{padding:26px;background:#fffefa;border:1px solid #d6ddd4;border-radius:16px;min-width:0}
+form{display:flex;flex-direction:column;gap:13px}label{font-weight:600;font-size:15px}
+textarea,input{border-radius:8px;background:#fafaf6;padding:13px;width:100%;border:1px solid #ccd7ce;resize:vertical}
+textarea{min-height:175px;font:21px/1.45 Georgia,serif}input{font-size:17px}
+#run{border:none;background:#154a40;color:#fff;padding:13px 20px;border-radius:8px;font-weight:600}#run:hover{background:#1b6254}
+#run:disabled{opacity:.6}small,.sub{color:#596d65;font-size:13px}
+#response{background:#103c35;color:#f5fbf3;border:0;min-height:390px}
+#response .sub,#response small{color:#bdcdc5}#answer{font:normal 48px/1.1 Georgia,serif;color:#cceda4;margin:14px 0 9px;overflow-wrap:anywhere}
+#summary{color:#f1f7ee;overflow-wrap:anywhere}#proof{margin:8px 0;padding:0;list-style-type:none}
+li{padding:13px 0;border-top:1px solid #376058;display:grid;grid-template-columns:32px 1fr;gap:10px;overflow-wrap:anywhere}
+li b{font:14px monospace;border-radius:50%;border:1px solid #80a199;width:30px;height:30px;display:grid;place-items:center;color:#cceda4}
+li small{display:block;margin-top:3px}details{margin-top:15px;font-size:14px}summary{cursor:pointer;font-weight:550}
+#readings div{padding:9px 0;overflow-wrap:anywhere}#readings small{display:block}#help{color:#466158;margin:20px 0;max-width:740px}
+#help p{margin:10px 0}#warn{color:#ffdc9b;font-size:14px;margin:10px 0}#warn:empty{display:none}
+footer{padding:19px 0 30px;margin-top:30px;border-top:1px solid #cdd5cb;font-size:13px;color:#4f675d}
+@media(max-width:780px){.grid{grid-template-columns:1fr}section{padding:18px}.brand{font-size:18px}nav{gap:12px}header{min-height:68px}h1{margin-top:28px}textarea{font-size:19px}#response{min-height:200px}#examples button{padding:9px 11px}}
+#architecture{scroll-margin:20px;margin-top:30px;border-top:1px solid #cdd5cb;padding-top:20px}#architecture img{display:block;width:100%;margin-top:12px}
+#decisions{border-top:1px solid #ced8d1;padding-top:16px}
+#steps p{font-weight:600;margin:12px 0 2px;color:#164438}
+#steps div{display:grid;grid-template-columns:45px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #e8ebe4;overflow-wrap:anywhere}
+#steps b{color:#267564;font:13px/1.6 monospace}#steps span{white-space:pre-line}
+#gaps>div{border-top:1px solid #47726b;padding:15px 0}
+#gaps strong{display:block;color:#cceda4;margin-bottom:5px}
+#gaps button{display:block;color:#153a34;background:#d7f0b5;border:0;border-radius:7px;margin:12px 0 0;padding:10px 16px}
+#trial{font-size:14px;color:#946012}#undo{text-decoration:underline;background:none;border:0}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 23 14 5 30 25 4 23 24 11 14 5" fill="none" stroke="#197257" stroke-width="2"/><g fill="#154a40"><circle cx="4" cy="23" r="4"/><circle cx="14" cy="5" r="4"/><circle cx="30" cy="25" r="4"/></g><circle cx="24" cy="11" r="4" fill="#d47939"/></svg> GR-3</div>
+<nav><a href="#architecture">Architecture</a><a href="https://github.com/JOKERadaw/Opensource_geometric_reasoning/tree/gr3-learned-reasoning/gr3">Source code</a><a href="gr3.zip" hidden download id="download">Download model ↓</a></nav></header>
+<h1>Check a rule against the facts</h1>
+<p>Try a fictional grant policy or enter your own short rules. Check the evidence and test a missing fact.</p>
+<div id="examples" role="group" aria-label="Example passages"></div>
+<div class="grid">
+<section><form id="form">
+<label for="passage">Facts and rules</label>
+<textarea id="passage" required maxlength="9500"></textarea>
+<div id="trial" hidden>Testing an assumption · <button id="undo" type="button">Undo</button></div><label for="question">Your question</label>
+<input id="question" required maxlength="350">
+<button id="run">Ask GR-3 →</button>
+<small>Research demo. Use fictional cases. Check the interpretation before relying on any result.</small>
+</form>
+<details id="decisions" hidden open><summary>Policy decisions</summary><div id="steps"></div></details>
+</section>
+<section id="response" aria-live="polite">
+<div class="row"><h2>Answer</h2><span id="rounds" class="sub"></span></div>
+<div id="answer"></div><p id="summary"></p><div id="warn"></div>
+<div id="gaps"></div><ol id="proof"></ol>
+<details id="more" hidden><summary>How GR-3 read each sentence</summary><div id="readings"></div></details>
+</section>
+</div>
+<details id="help"><summary>What kinds of English work?</summary>
+<p>Use short statements about one person or object at a time. Try “All robins are birds”, “No cats can swim”, or “If someone is calm and kind, they are patient”. Give each person a single-word name.</p>
+<p>GR-3 learns which premises to request, which conclusions to record, and when to stop. It can miss idioms, pronouns, comparisons, exceptions and relationships between people. Check its reading before relying on an answer.</p>
+<p>Unknown means there was no proof either way. Conflict means both a statement and its opposite were supported.</p></details>
+<div id="architecture">
+<div class="row"><h2>Inside GR-3</h2><a href="architecture.svg" target="_blank">Open full drawing ↗</a></div>
+<a href="architecture.svg" target="_blank"><img src="architecture.svg" alt="The GR-2 English reader builds input for a recurrent GR-3 policy with separate action, halt and answer heads. A green loop returns requests and conclusions to memory."></a>
+</div>
+<footer><span>GR-3 · Learned reasoning lab</span><span>24,766,982 frozen reader parameters · 15,961 learned policy parameters</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const prompts=[
+ ['Grant checklist','Ari is a student. Every student is enrolled. Anyone who is enrolled and local is eligible. Nia is local.','Is Ari eligible?'],
+ ['Two conditions','Ada is a botanist. Every botanist is curious. Ada is patient. Anyone who is curious and patient is observant. Leo is a sailor.','Is Ada observant?'],
+ ['Negation','Pip is a penguin. Every penguin is a bird. No penguin can fly. Aro is a robin.','Can Pip fly?'],
+ ['Missing fact','The hare is small. If something is small and quiet, it is safe. The mouse is quiet.','Is the hare safe?'],
+ ['Conflicting rules','All penguins are birds. All birds can fly. No penguin can fly. Pip is a penguin.','Can Pip fly?'],
+ ['Who matches?','Mira is a bird. All birds can swim. Dan is quiet. Luca is a bird.','Who can swim?']]
+let serial=0
+function clear(){
+ serial++
+ $('trial').hidden=true
+ $('run').disabled=false
+ $('answer').textContent='Ready'
+ $('summary').textContent='Ask a question to trace the evidence.'
+ $('warn').textContent=$('rounds').textContent=''
+ $('proof').replaceChildren()
+ $('gaps').replaceChildren()
+ $('more').hidden=true; $('decisions').hidden=true
+ for(const btn of $('examples').children)btn.setAttribute('aria-pressed','false')
+}
+function add(parent,kind,text){
+ const node=document.createElement(kind);node.textContent=text;parent.append(node);return node
+}
+async function ask(){
+ const id=++serial
+ $('run').disabled=true
+ try{
+  const resp=await fetch('ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passage:$('passage').value,question:$('question').value})})
+  const z=await resp.json()
+  if(id!==serial)return
+  if(!resp.ok)throw Error(z.error)
+  $('answer').textContent=({True:'Yes',False:'No',Matches:'Who matches'})[z.answer]||z.answer
+  $('summary').textContent=z.summary
+  $('rounds').textContent=(z.runs.length>1?'Up to ':'')+z.rounds+' update'+(z.rounds===1?'':'s')+' + stop'
+  $('warn').textContent=z.caution?'Some wording was ambiguous to the reader. Check the sentence interpretations below.':''
+  $('proof').replaceChildren()
+  $('gaps').replaceChildren()
+  z.gaps.forEach(gap=>{
+    const row=add($('gaps'),'div','')
+    add(row,'strong','Unconfirmed · '+gap.condition)
+    add(row,'div','Rule '+gap.index+' — '+gap.sentence+'.')
+    if(gap.satisfied.length)add(row,'small','Already supported · '+gap.satisfied.join(', '))
+    if(gap.hypothesis){
+      const b=add(row,'button','Test “'+gap.hypothesis+'” →')
+      b.onclick=()=>{
+        const original=$('passage').value
+        clear()
+        $('passage').value=original.trim()+String.fromCharCode(10)+gap.hypothesis
+        $('trial').hidden=false
+        $('undo').onclick=()=>{clear();$('passage').value=original;ask()}
+        ask()
+      }
+    }
+  })
+  z.proof.forEach((s,i)=>{
+    const line=add($('proof'),'li','')
+    add(line,'b',i+1)
+    const box=add(line,'div',s.sentence+'.')
+    add(box,'small',(s.subject?s.subject+' · ':'')+'Sentence '+s.index+' · '+(s.premises.length?'Derived':'Given')+' · '+s.literal)
+  })
+  $('decisions').hidden=false
+  $('steps').replaceChildren()
+  z.runs.forEach(run=>{
+    if(z.runs.length>1)add($('steps'),'p',run.subject+' · '+run.answer)
+    run.events.forEach(e=>{
+      const row=add($('steps'),'div','')
+      add(row,'b',String(e.step).padStart(2,'0'))
+      const lines=e.actions.map(a=>a.action==='request'?'Request '+a.body.join(' and ')+' · sentence '+a.index:'Record '+a.head+' · sentence '+a.index)
+      add(row,'span',e.halt?'Stop and answer':lines.join(String.fromCharCode(10)))
+    })
+  })
+  $('more').hidden=false
+  $('readings').replaceChildren()
+  z.reading.forEach(c=>{
+    const row=add($('readings'),'div',c.sentence)
+    add(row,'small',(c.conditions.length?c.conditions.join(' + '):c.subject)+' → '+c.conclusions.join(' + '))
+  })
+ }catch(e){if(id===serial){clear();$('answer').textContent='Try rephrasing';$('summary').textContent=e.message}}
+ finally{if(id===serial)$('run').disabled=false}
+}
+$('form').onsubmit=e=>{e.preventDefault();ask()}
+$('passage').oninput=$('question').oninput=clear
+prompts.forEach(([label,p,q])=>{
+ const b=add($('examples'),'button',label)
+ b.onclick=()=>{clear();b.setAttribute('aria-pressed','true');$('passage').value=p;$('question').value=q;ask()}
+})
+$('examples').firstChild.click()
+fetch('info').then(r=>r.json()).then(x=>$('download').hidden=!x.download)
+</script></html>

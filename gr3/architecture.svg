@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="948" viewBox="0 0 1160 948" role="img" aria-labelledby="title description">
+<title id="title">GR-3 architecture and a six-step trace</title>
+<desc id="description">A frozen English reader maps sentences into signed rules. A learned policy sees the rules and current evidence, requests premises or writes conclusions. A separate learned halt head chooses when to report the answer from query memory. The example traces Ada's proof.</desc>
+<defs>
+ <marker id="arrow" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M1 1L8 5L1 9" fill="none" stroke="#546864" stroke-width="1.8"/></marker>
+ <marker id="loop" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M1 1L8 5L1 9" fill="none" stroke="#09755e" stroke-width="2"/></marker>
+ <style>
+ text{font-family:Arial,sans-serif;fill:#123b36;font-size:17px}
+ .title{font-family:Georgia,serif;font-size:41px}
+ .key{font-size:14px;font-weight:bold;letter-spacing:1.55px}
+ .label{font-size:21px;font-weight:bold}
+ .note{fill:#4a625e;font-size:16px}
+ .tag{font-family:monospace;font-size:15px}
+ .frozen{fill:#e2ebfb;stroke:#9cb7dc}
+ .learn{fill:#d7eee4;stroke:#7cb49d}
+ .fixed{fill:#fffefa;stroke:#b7c4c0}
+ .link{fill:none;stroke:#546864;stroke-width:1.7;marker-end:url(#arrow)}
+ .repeat{fill:none;stroke:#09755e;stroke-width:2.5;marker-end:url(#loop)}
+ .pale{fill:#def0da}
+ .white{fill:#fffefa}
+ .accent{fill:#bfe690}
+ </style>
+</defs>
+<rect width="1160" height="948" rx="18" fill="#f7f7f0"/>
+<text x="44" y="46" class="key">GR-3  /  MODEL ARCHITECTURE</text>
+<text x="44" y="99" class="title">From English to a proof</text>
+<rect x="635" y="72" width="15" height="15" rx="3" class="frozen"/><text x="660" y="86" class="note">Frozen reader</text>
+<rect x="797" y="72" width="15" height="15" rx="3" class="learn"/><text x="822" y="86" class="note">Learned in GR-3</text>
+<rect x="975" y="72" width="15" height="15" rx="3" class="fixed"/><text x="1000" y="86" class="note">Programmed</text>
+<g id="input">
+<rect x="44" y="135" width="287" height="112" rx="12" class="fixed"/>
+<text x="63" y="167" class="label">Passage + question</text>
+<text x="63" y="197">“Ada is a botanist. …”</text><text x="63" y="223">“Is Ada observant?”</text>
+<path d="M331 191H396" class="link"/>
+<rect x="399" y="135" width="345" height="112" rx="12" class="frozen"/>
+<text x="420" y="167" class="label">GR-2 English reader</text>
+<text x="420" y="197">8 Transformer layers · width 512</text>
+<text x="420" y="223" class="note">Tags names, premises and polarity</text>
+<path d="M744 191H809" class="link"/>
+<rect x="812" y="135" width="304" height="112" rx="12" class="fixed"/>
+<text x="832" y="167" class="label">Build the rule graph</text>
+<text x="832" y="197">One row per conclusion</text>
+<text x="832" y="223" class="note">Separate + and − addresses</text>
+<path d="M964 247V339" class="link"/>
+</g>
+<rect x="44" y="282" width="1072" height="374" rx="17" stroke="#a9c5b7" fill="none" stroke-dasharray="6 6"/>
+<text x="66" y="311" class="key">RECURRENT POLICY  /  15,961 TRAINABLE PARAMETERS</text>
+<g id="memory">
+<rect x="812" y="342" width="277" height="115" rx="11" class="fixed"/>
+<text x="830" y="374" class="label">Working memory</text>
+<text x="830" y="402">Needed and known bits</text>
+<text x="830" y="429" class="note">per signed proposition</text>
+<path d="M812 400H750" class="link"/>
+</g>
+<g id="network">
+<rect x="415" y="342" width="332" height="115" rx="11" class="learn"/>
+<text x="435" y="374" class="label">Score each rule</text>
+<text x="435" y="402">Pool premise embeddings</text>
+<text x="435" y="429" class="note">Combine subject and head state</text>
+<path d="M415 400H349" class="link"/>
+<path d="M578 457V507" class="link"/>
+</g>
+<g id="actions">
+<rect x="70" y="342" width="276" height="115" rx="11" class="learn"/>
+<text x="90" y="374" class="label">Action head</text>
+<text x="90" y="402">Ignore · Request · Write</text>
+<text x="90" y="429" class="note">One decision per row</text>
+<path d="M208 457V507" class="link"/>
+<rect x="70" y="510" width="276" height="94" rx="11" class="fixed"/>
+<text x="90" y="540" class="label">Apply actions</text>
+<text x="90" y="569">Update memory in parallel</text>
+<path class="repeat" d="M208 604V632H778V439H809"/>
+<rect x="370" y="616" width="230" height="29" fill="#f7f7f0"/>
+<text x="485" y="637" text-anchor="middle" class="tag" style="fill:#09755e">Repeat with new memory</text>
+</g>
+<g id="stop">
+<rect x="460" y="510" width="236" height="94" rx="11" class="learn"/>
+<text x="480" y="540" class="label">Halt head</text><text x="480" y="569">Pool across all rows</text>
+<path d="M460 558H349" class="link"/><text x="404" y="545" class="tag" text-anchor="middle">Continue</text>
+<path d="M696 558H766Q778 541 790 558H809" class="link"/>
+<text x="733" y="545" class="tag" text-anchor="middle">Stop</text>
+<path d="M946 457V507" class="link"/>
+<text x="962" y="489" class="tag">Query bits</text>
+<rect x="812" y="510" width="277" height="94" rx="11" class="learn"/>
+<text x="830" y="540" class="label">Answer head</text>
+<text x="830" y="568">Yes · No · Unknown</text>
+<text x="830" y="589">or Conflict</text>
+</g>
+<rect x="44" y="687" width="1072" height="222" rx="16" fill="#103c35"/>
+<text x="68" y="720" class="key pale">RECORDED TRACE  /  IS ADA OBSERVANT?</text>
+<text x="1088" y="720" class="key accent" text-anchor="end">YES · 5 UPDATES + STOP</text>
+<path d="M68 740H1090M578 754V884" stroke="#548074"/>
+<g class="tag">
+<text x="68" y="778" class="tag accent">01</text><text x="113" y="778" class="white">Request curiosity and patience.</text>
+<text x="68" y="822" class="tag accent">02</text><text x="113" y="822" class="white">Request botanist status. Record patience.</text>
+<text x="68" y="866" class="tag accent">03</text><text x="113" y="866" class="white">Record that Ada is a botanist.</text>
+<text x="608" y="778" class="tag accent">04</text><text x="651" y="778" class="white">Derive curiosity from being a botanist.</text>
+<text x="608" y="822" class="tag accent">05</text><text x="651" y="822" class="white">Use both traits to infer that Ada is observant.</text>
+<text x="608" y="866" class="tag accent">06</text><text x="651" y="866" class="white">Stop and report that Ada is observant.</text>
+</g>
+</svg>

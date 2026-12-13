@@ -1,3 +1,11 @@
+# GR-3 · Learned reasoning with evidence checks
+
+[Run the English demo](gr3/README.md) · [Architecture](gr3/architecture.svg) · [Evaluation](gr3/metrics.json)
+
+This branch adds a learned controller for selecting evidence and stopping. Try the grant checklist to see how a missing fact changes an answer.
+
+![GR-3 architecture](gr3/architecture.svg)
+
 # GR-2 · English reasoning lab
 
 [Run GR-2](gr2/README.md) · [Trained weights](gr2/gr2.pt) · [Evaluation](gr2/metrics.json)

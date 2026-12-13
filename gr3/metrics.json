@@ -1,0 +1,134 @@
+{
+  "seeds": {
+    "31": {
+      "ordinary": {
+        "n": 1000,
+        "answers": 1000,
+        "halted": 1000,
+        "stop_match": 1000,
+        "exact_actions_and_stop": 1000
+      },
+      "wide": {
+        "n": 1000,
+        "answers": 1000,
+        "halted": 1000,
+        "stop_match": 1000,
+        "exact_actions_and_stop": 1000
+      }
+    },
+    "73": {
+      "ordinary": {
+        "n": 1000,
+        "answers": 1000,
+        "halted": 1000,
+        "stop_match": 1000,
+        "exact_actions_and_stop": 1000
+      },
+      "wide": {
+        "n": 1000,
+        "answers": 999,
+        "halted": 999,
+        "stop_match": 999,
+        "exact_actions_and_stop": 999
+      }
+    },
+    "109": {
+      "ordinary": {
+        "n": 1000,
+        "answers": 1000,
+        "halted": 1000,
+        "stop_match": 1000,
+        "exact_actions_and_stop": 1000
+      },
+      "wide": {
+        "n": 1000,
+        "answers": 1000,
+        "halted": 1000,
+        "stop_match": 1000,
+        "exact_actions_and_stop": 1000
+      }
+    }
+  },
+  "reader_parameters": 24766982,
+  "policy_parameters": 15961,
+  "reader_sha256": "b9ea923967d63445588c92c5ce3edc73466785d7691d78c60df5af8bb0d05528",
+  "policy_sha256": "a36e6a35110faac225c46f19e9c85af2e81c1c9914dc551e452a7baaf9fd4d11",
+  "GR-2": {
+    "handwritten": {
+      "n": 32,
+      "correct": 29,
+      "rejected": 3
+    },
+    "paths": {
+      "2": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 60
+      },
+      "4": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 120
+      },
+      "8": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 240
+      },
+      "16": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 480
+      },
+      "30": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 900
+      }
+    }
+  },
+  "GR-3": {
+    "handwritten": {
+      "n": 32,
+      "correct": 29,
+      "rejected": 3
+    },
+    "paths": {
+      "2": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 150,
+        "cited_deletion_unknown": 30,
+        "uncited_deletion_stable": 30
+      },
+      "4": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 270,
+        "cited_deletion_unknown": 30,
+        "uncited_deletion_stable": 30
+      },
+      "8": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 510,
+        "cited_deletion_unknown": 30,
+        "uncited_deletion_stable": 30
+      },
+      "16": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 990,
+        "cited_deletion_unknown": 30,
+        "uncited_deletion_stable": 30
+      },
+      "30": {
+        "n": 30,
+        "all_three": 30,
+        "rounds_total": 1830,
+        "cited_deletion_unknown": 30,
+        "uncited_deletion_stable": 30
+      }
+    }
+  }
+}

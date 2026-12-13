@@ -1,3 +1,9 @@
+# GR-2 · English reasoning lab
+
+[Run GR-2](gr2/README.md) · [Trained weights](gr2/gr2.pt) · [Evaluation](gr2/metrics.json)
+
+This branch adds an English reader and a four-state evidence system alongside GR-1. From the repository root, enter `gr2/` for the new model. The commands below run the original GR-1 experiment.
+
 # GR-1 · 25M structured reasoner
 
 GR-1 predicts True, False or Unknown for a named node in a graph of copy and inversion rules. It is an original PyTorch experiment trained from random initialization on generated data. The released Sophontic model, its code and its evaluation examples were not used for training.

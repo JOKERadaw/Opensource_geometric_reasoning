@@ -1,0 +1,21 @@
+{"parameters": 25031686}
+{"step": 20, "loss": 0.43415, "exact": 0.625, "seconds": 10.6}
+{"step": 40, "loss": 0.39024, "exact": 0.6667, "seconds": 19.6}
+{"step": 60, "loss": 0.14873, "exact": 0.875, "seconds": 29.0}
+{"step": 80, "loss": 0.20116, "exact": 0.75, "seconds": 39.5}
+{"step": 100, "loss": 0.12422, "exact": 0.8333, "seconds": 46.6}
+{"step": 120, "loss": 0.02483, "exact": 0.9583, "seconds": 54.0}
+{"step": 140, "loss": 0.20969, "exact": 0.9167, "seconds": 61.6}
+{"step": 160, "loss": 0.01035, "exact": 1.0, "seconds": 70.8}
+{"step": 180, "loss": 0.02269, "exact": 1.0, "seconds": 79.7}
+{"step": 200, "loss": 0.03605, "exact": 0.9167, "seconds": 90.4}
+{"step": 220, "loss": 0.12396, "exact": 0.9167, "seconds": 100.8}
+{"step": 240, "loss": 0.05486, "exact": 0.9583, "seconds": 109.3}
+{"step": 260, "loss": 0.02524, "exact": 0.9583, "seconds": 119.8}
+{"step": 280, "loss": 0.04284, "exact": 0.9583, "seconds": 131.2}
+{"step": 300, "loss": 0.03763, "exact": 0.9167, "seconds": 143.3}
+{"step": 320, "loss": 0.02222, "exact": 0.9583, "seconds": 150.4}
+{"step": 340, "loss": 0.08505, "exact": 0.9167, "seconds": 158.2}
+{"step": 360, "loss": 0.06298, "exact": 0.9583, "seconds": 165.6}
+{"step": 380, "loss": 0.01471, "exact": 1.0, "seconds": 173.6}
+{"step": 400, "loss": 0.00423, "exact": 1.0, "seconds": 181.7}

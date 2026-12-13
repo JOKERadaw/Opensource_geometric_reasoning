@@ -1,0 +1,340 @@
+{
+  "checkpoint_sha256": "b9ea923967d63445588c92c5ce3edc73466785d7691d78c60df5af8bb0d05528",
+  "parameters": 25031686,
+  "training_shapes": 2994,
+  "geometry_correct": 64,
+  "sentence_tags": {
+    "exact": 980,
+    "n": 1000,
+    "novel_exact": 222,
+    "novel_n": 224
+  },
+  "paired": [
+    {
+      "depth": 2,
+      "n": 100,
+      "original": 100,
+      "flip": 100,
+      "hold": 100,
+      "all_three": 100,
+      "rejections": 0
+    },
+    {
+      "depth": 4,
+      "n": 100,
+      "original": 100,
+      "flip": 100,
+      "hold": 100,
+      "all_three": 100,
+      "rejections": 0
+    },
+    {
+      "depth": 8,
+      "n": 100,
+      "original": 100,
+      "flip": 100,
+      "hold": 100,
+      "all_three": 100,
+      "rejections": 0
+    },
+    {
+      "depth": 16,
+      "n": 100,
+      "original": 100,
+      "flip": 100,
+      "hold": 100,
+      "all_three": 100,
+      "rejections": 0
+    }
+  ],
+  "transfer": [
+    {
+      "template": "Every single {a} is also a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Any {a} is always a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Each {a} is indeed a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "If something is a {a}, then it is also a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Everything that is a {a} is also a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Whenever something is a {a}, it is certainly a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "A {a} is a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Every {a} is a {b}",
+      "unseen": false,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "All things that are a {a} are a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "If it is a {a} then it is a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Anything that is a {a} must be a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    },
+    {
+      "template": "Being a {a} implies being a {b}",
+      "unseen": true,
+      "n": 40,
+      "correct": 40,
+      "rejections": 0
+    }
+  ],
+  "new_wording": {
+    "n": 440,
+    "correct": 440,
+    "rejections": 0
+  },
+  "handwritten": {
+    "n": 32,
+    "correct": 29,
+    "rejections": 3,
+    "cases": [
+      {
+        "text": "Lily is a sparrow. Sparrows are birds. All birds have feathers.",
+        "q": "Does Lily have feathers?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Dev is a teacher. All teachers are patient. Anyone who is patient and kind is popular. Dev is kind.",
+        "q": "Is Dev popular?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "No pianist is shy. Juno is a pianist. Milo is shy.",
+        "q": "Is Juno shy?",
+        "gold": "False",
+        "prediction": "False"
+      },
+      {
+        "text": "The owl is hungry. When something is hungry, it needs food.",
+        "q": "Does the owl need food?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Basil is a fox. No fox is blue. Every fox is blue.",
+        "q": "Is Basil blue?",
+        "gold": "Conflict",
+        "prediction": "Conflict"
+      },
+      {
+        "text": "Ari is a wolf. Wolves are mammals. Mammals are animals.",
+        "q": "Is Ari an animal?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Noah is not a poet. All poets are thoughtful.",
+        "q": "Is Noah thoughtful?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      },
+      {
+        "text": "Mo is quick. Everything quick is smart. Everything smart is quick.",
+        "q": "Is Mo smart?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Water is clear. Every clear thing is transparent.",
+        "q": "Is Water transparent?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "The rabbit is neither slow nor shy.",
+        "q": "Is the rabbit shy?",
+        "gold": "False",
+        "prediction": "Rejected"
+      },
+      {
+        "text": "If someone is happy, they smile. Rae smiles.",
+        "q": "Is Rae happy?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      },
+      {
+        "text": "Jas is a painter and a dancer. Anyone who is a painter is creative.",
+        "q": "Is Jas creative?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Kira is not cold. If someone is not cold then they are comfortable.",
+        "q": "Is Kira comfortable?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Zed is a robot. All robots are machines. No machines are alive.",
+        "q": "Is Zed not alive?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Finn is calm. Nia is a sailor. Every sailor is calm. No sailor is calm.",
+        "q": "Is Finn calm?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "The hare is small. If something is small and quiet, it is safe. The mouse is quiet.",
+        "q": "Is the hare safe?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      },
+      {
+        "text": "Tess plays piano. Anyone who plays piano loves music.",
+        "q": "Does Tess love music?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "No dog can fly. Fido is a dog.",
+        "q": "Can Fido fly?",
+        "gold": "False",
+        "prediction": "False"
+      },
+      {
+        "text": "Eli is generous. Generous people are kind. Kind people are helpful.",
+        "q": "Is Eli helpful?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Ben is a runner. Every runner is fast. Ben isn't fast.",
+        "q": "Is Ben fast?",
+        "gold": "Conflict",
+        "prediction": "Conflict"
+      },
+      {
+        "text": "Uma is a student. Students study. People who study learn.",
+        "q": "Does Uma learn?",
+        "gold": "True",
+        "prediction": "Rejected"
+      },
+      {
+        "text": "Max is gentle. Pia is not gentle. All gentle things are quiet.",
+        "q": "Is Pia quiet?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      },
+      {
+        "text": "Gold is a metal. Anything made of metal conducts electricity.",
+        "q": "Does Gold conduct electricity?",
+        "gold": "Unknown",
+        "prediction": "Rejected"
+      },
+      {
+        "text": "All pilots can read. Lynn can read.",
+        "q": "Is Lynn a pilot?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      },
+      {
+        "text": "Mika is a hawk. All hawks are birds. Birds can soar. No hawk can soar.",
+        "q": "Can Mika soar?",
+        "gold": "Conflict",
+        "prediction": "Conflict"
+      },
+      {
+        "text": "If something is green and smooth then it is bright. The stone is green and smooth.",
+        "q": "Is the stone bright?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Nova is a kitten. A kitten is a cat. No cat is a fish.",
+        "q": "Is Nova a fish?",
+        "gold": "False",
+        "prediction": "False"
+      },
+      {
+        "text": "Lia is tired but happy.",
+        "q": "Is Lia happy?",
+        "gold": "True",
+        "prediction": "True"
+      },
+      {
+        "text": "Kai is a swimmer. Everybody who swims is athletic.",
+        "q": "Is Kai athletic?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      },
+      {
+        "text": "Toby is not young. Toby is old. No old dog is young.",
+        "q": "Is Toby young?",
+        "gold": "False",
+        "prediction": "False"
+      },
+      {
+        "text": "Every planet is round. Earth is a planet. Earth is not round.",
+        "q": "Is Earth not round?",
+        "gold": "Conflict",
+        "prediction": "Conflict"
+      },
+      {
+        "text": "No bee is silent. All bees are insects. Buzz is an insect.",
+        "q": "Is Buzz silent?",
+        "gold": "Unknown",
+        "prediction": "Unknown"
+      }
+    ]
+  }
+}

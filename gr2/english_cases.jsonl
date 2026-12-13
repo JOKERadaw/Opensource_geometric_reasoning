@@ -1,0 +1,32 @@
+{"text":"Lily is a sparrow. Sparrows are birds. All birds have feathers.","q":"Does Lily have feathers?","gold":"True"}
+{"text":"Dev is a teacher. All teachers are patient. Anyone who is patient and kind is popular. Dev is kind.","q":"Is Dev popular?","gold":"True"}
+{"text":"No pianist is shy. Juno is a pianist. Milo is shy.","q":"Is Juno shy?","gold":"False"}
+{"text":"The owl is hungry. When something is hungry, it needs food.","q":"Does the owl need food?","gold":"True"}
+{"text":"Basil is a fox. No fox is blue. Every fox is blue.","q":"Is Basil blue?","gold":"Conflict"}
+{"text":"Ari is a wolf. Wolves are mammals. Mammals are animals.","q":"Is Ari an animal?","gold":"True"}
+{"text":"Noah is not a poet. All poets are thoughtful.","q":"Is Noah thoughtful?","gold":"Unknown"}
+{"text":"Mo is quick. Everything quick is smart. Everything smart is quick.","q":"Is Mo smart?","gold":"True"}
+{"text":"Water is clear. Every clear thing is transparent.","q":"Is Water transparent?","gold":"True"}
+{"text":"The rabbit is neither slow nor shy.","q":"Is the rabbit shy?","gold":"False"}
+{"text":"If someone is happy, they smile. Rae smiles.","q":"Is Rae happy?","gold":"Unknown"}
+{"text":"Jas is a painter and a dancer. Anyone who is a painter is creative.","q":"Is Jas creative?","gold":"True"}
+{"text":"Kira is not cold. If someone is not cold then they are comfortable.","q":"Is Kira comfortable?","gold":"True"}
+{"text":"Zed is a robot. All robots are machines. No machines are alive.","q":"Is Zed not alive?","gold":"True"}
+{"text":"Finn is calm. Nia is a sailor. Every sailor is calm. No sailor is calm.","q":"Is Finn calm?","gold":"True"}
+{"text":"The hare is small. If something is small and quiet, it is safe. The mouse is quiet.","q":"Is the hare safe?","gold":"Unknown"}
+{"text":"Tess plays piano. Anyone who plays piano loves music.","q":"Does Tess love music?","gold":"True"}
+{"text":"No dog can fly. Fido is a dog.","q":"Can Fido fly?","gold":"False"}
+{"text":"Eli is generous. Generous people are kind. Kind people are helpful.","q":"Is Eli helpful?","gold":"True"}
+{"text":"Ben is a runner. Every runner is fast. Ben isn't fast.","q":"Is Ben fast?","gold":"Conflict"}
+{"text":"Uma is a student. Students study. People who study learn.","q":"Does Uma learn?","gold":"True"}
+{"text":"Max is gentle. Pia is not gentle. All gentle things are quiet.","q":"Is Pia quiet?","gold":"Unknown"}
+{"text":"Gold is a metal. Anything made of metal conducts electricity.","q":"Does Gold conduct electricity?","gold":"Unknown"}
+{"text":"All pilots can read. Lynn can read.","q":"Is Lynn a pilot?","gold":"Unknown"}
+{"text":"Mika is a hawk. All hawks are birds. Birds can soar. No hawk can soar.","q":"Can Mika soar?","gold":"Conflict"}
+{"text":"If something is green and smooth then it is bright. The stone is green and smooth.","q":"Is the stone bright?","gold":"True"}
+{"text":"Nova is a kitten. A kitten is a cat. No cat is a fish.","q":"Is Nova a fish?","gold":"False"}
+{"text":"Lia is tired but happy.","q":"Is Lia happy?","gold":"True"}
+{"text":"Kai is a swimmer. Everybody who swims is athletic.","q":"Is Kai athletic?","gold":"Unknown"}
+{"text":"Toby is not young. Toby is old. No old dog is young.","q":"Is Toby young?","gold":"False"}
+{"text":"Every planet is round. Earth is a planet. Earth is not round.","q":"Is Earth not round?","gold":"Conflict"}
+{"text":"No bee is silent. All bees are insects. Buzz is an insect.","q":"Is Buzz silent?","gold":"Unknown"}

@@ -10,3 +10,5 @@ __pycache__/
 !plain/model.pt
 /run/
 /new-*/
+
+!gr2/gr2.pt
